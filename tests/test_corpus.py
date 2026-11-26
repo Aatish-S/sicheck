@@ -32,7 +32,7 @@ class CorpusTests(unittest.TestCase):
         for path in glob.glob(os.path.join(HERE, "corpus", "*.sdc")):
             covered |= expected(path)
         for rule in ["SDC001", "SDC002", "SDC003", "SDC004", "SDC005", "SDC006",
-                     "SDC007", "SDC008", "SDC009", "SDC010", "SDC900"]:
+                     "SDC007", "SDC008", "SDC009", "SDC010", "SDC011", "SDC900"]:
             self.assertIn(rule, covered)
 
     def test_real_ibex_sdc_has_no_errors_and_full_coverage(self):

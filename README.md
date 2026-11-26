@@ -40,7 +40,7 @@ python -m unittest discover -s tests -v
 
 ## Roadmap
 
-1. ~~Verify the rules against OpenSTA~~ done 2026-11-27 (see `docs/OPENSTA_VERIFICATION.md`). Open: SDC007 crosstalk needs an SI-capable tool; a one-`-group` clock-group rule.
+1. ~~Verify the rules against OpenSTA~~ done 2026-11-27 (see `docs/OPENSTA_VERIFICATION.md`). Open: SDC007 crosstalk needs an SI-capable tool.
 2. Netlist-aware SDC checks (divide ratio vs RTL, unconstrained endpoints) using Yosys JSON or OpenSTA output.
 3. `.lib` / `.lef` / `.v` pin-consistency checker.
 4. Provenance runner around ORFS (tool versions, seeds, input and output hashes per run).

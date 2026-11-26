@@ -29,12 +29,12 @@ That is the whole reason a separate checker is worth building, so we tested it i
 | sync_physically_excl | same with `-physically_exclusive` | Identical to logically exclusive: `No paths found.` | Timing behaviour identical. The crosstalk part of SDC007 **cannot be tested** in OpenSTA and stays a definition-based warning |
 | async_group_unknown_getclocks / _string | `-group clk_a -group clk_nope` | `[WARNING STA-0351] clock 'clk_nope' not found.` and ra to rb is **`No paths found`** | Not silent, but the effect is wider than the typo suggests (SDC009 text corrected) |
 | async_group_single | `set_clock_groups -asynchronous -group clk_a` (one group) | ra to rb `No paths found.` | **Explains the row above**: a lone group makes its clock asynchronous to every other clock |
+| sync_logically_single | `set_clock_groups -logically_exclusive -group clk_a` (one group) | `No paths found.` for clk_a to its divided clock, no warning | Same effect as the asynchronous case (SDC011 covers every mode) |
 
 ## Consequences
 
 * Silent in OpenSTA, so worth a separate check: SDC001, SDC002, SDC003, SDC004, SDC005, SDC006, SDC007 (paths).
 * SDC008 is loud but misleading (fake hold violation). SDC009 is a warning, but the real effect is larger than it says.
 * Untestable here: the crosstalk half of SDC007 (no signal-integrity analysis in this OpenSTA run).
-* Follow-up from the single-group result: a `set_clock_groups` with only one `-group` is suspicious in itself.
-  Not yet a rule.
+* Single-group `set_clock_groups` silently removes paths in every mode tested: now rule SDC011.
 * Not tested at all: Gemini's catalogue row #15 (wrong divide ratio vs RTL). It needs a netlist-aware check.

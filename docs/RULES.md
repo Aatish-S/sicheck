@@ -15,6 +15,7 @@ All rules are deterministic. Severity: **error** = almost certainly a bug, **war
 | SDC008 | warn / info | `set_multicycle_path N -setup` with N>1 and no `-hold N-1` on the same path | Fake hold violation, tempts people to waive hold | **Loud, not silent**, tested |
 | SDC009 | warn | `set_clock_groups` naming a clock that is not defined | OpenSTA warns (STA-0351) but applies it; the surviving lone group goes async to all other clocks | Warned, effect wider, tested |
 | SDC010 | info | Generated clock whose master could not be resolved | Relationship rules treat it as an independent root | n/a |
+| SDC011 | warn | `set_clock_groups` with only one `-group` (any mode) | The lone group's clocks become unrelated to every other clock; a forgotten second `-group` silently removes their paths | Silent, tested (async and logically exclusive) |
 | SDC900 | warn / info | Command or dynamic Tcl that could not be evaluated | Constraints in it were NOT checked. Coverage is reported on every run | n/a |
 
 ## Known limits (v0.1)

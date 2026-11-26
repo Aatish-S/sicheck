@@ -103,6 +103,9 @@ set rc [catch {switch $case {
   async_group_single {
     set_clock_groups -asynchronous -group [get_clocks clk_a]
   }
+  sync_logically_single {
+    set_clock_groups -logically_exclusive -group [get_clocks clk_a]
+  }
   async_group_known {
     set_clock_groups -asynchronous -group [get_clocks clk_a] -group [get_clocks clk_b]
   }

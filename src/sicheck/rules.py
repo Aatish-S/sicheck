@@ -151,6 +151,16 @@ def check(model: SdcModel) -> list:
                 "wider than the typo suggests.",
                 "Check the clock name, and that the clock is defined before this command.",
                 cg.raw))
+        if len(cg.groups) == 1:
+            out.append(Finding(
+                "SDC011", "warn", cg.line,
+                f"set_clock_groups -{cg.mode} has only one -group",
+                "With a single group the tool treats that group's clocks as unrelated to every other clock "
+                "in the design (OpenSTA: all paths between them and any other clock disappeared, for "
+                "-asynchronous and -logically_exclusive alike, with no warning). That is rarely what a "
+                "missing second -group meant.",
+                "Add the other -group, or list the clocks you really intend to separate.",
+                cg.raw))
         sync, nested = [], []
         for i in range(len(resolved)):
             for j in range(i + 1, len(resolved)):

@@ -11,7 +11,7 @@ for c in async_base async_false_path sync_base sync_async_groups sync_false_path
          bidir_base bidir_fp_one bidir_fp_both rst_base rst_fp_from \
          async_fp_star_from async_fp_star_to async_fp_star_ports \
          sync_logically_excl sync_physically_excl \
-         async_group_unknown_getclocks async_group_unknown_string async_group_single async_group_known; do
+         async_group_unknown_getclocks async_group_unknown_string async_group_single sync_logically_single async_group_known; do
   CASE=$c "$OR" -no_splash -exit exp.tcl > "out/$c.txt" 2>&1
   echo "== $c (exit $?)"
 done
