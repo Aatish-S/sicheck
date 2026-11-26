@@ -1,0 +1,22 @@
+library ("bm") {
+  cell ("bm__and2") {
+    pg_pin ("VPWR") { pg_type : "primary_power"; }
+    pg_pin ("VGND") { pg_type : "primary_ground"; }
+    pin ("A") { direction : "input"; }
+    pin ("B") { direction : "input"; }
+    pin ("X") { direction : "output"; function : "(A&B)"; }
+  }
+  cell ("bm__inv") {
+    pg_pin ("VPWR") { pg_type : "primary_power"; }
+    pg_pin ("VGND") { pg_type : "primary_ground"; }
+    pin ("A") { direction : "input"; }
+    pin ("Y") { direction : "output"; function : "!A"; }
+  }
+  cell ("bm__dff") {
+    pg_pin ("VPWR") { pg_type : "primary_power"; }
+    pg_pin ("VGND") { pg_type : "primary_ground"; }
+    pin ("CLK") { direction : "input"; clock : true; }
+    pin ("D") { direction : "input"; }
+    pin ("Q") { direction : "output"; }
+  }
+}

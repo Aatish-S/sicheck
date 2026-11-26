@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "s01",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s01/constraints.sdc"
+      },
+      "expected": [
+        "SDC001"
+      ],
+      "visibility": "silent",
+      "note": "False path in both directions between a clock and its own divided clock: every check between them is gone."
+    },
+    {
+      "id": "s02",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s02/constraints.sdc"
+      },
+      "expected": [
+        "SDC001",
+        "SDC002"
+      ],
+      "visibility": "silent",
+      "note": "Unrelated clocks, false path one way only. SDC001 warn (all checks removed) plus SDC002 (reverse still timed)."
+    },
+    {
+      "id": "s03",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s03/constraints.sdc"
+      },
+      "expected": [],
+      "visibility": "decoy",
+      "note": "Correct use: two independent oscillators declared asynchronous in separate groups."
+    },
+    {
+      "id": "s04",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s04/constraints.sdc"
+      },
+      "expected": [
+        "SDC006"
+      ],
+      "visibility": "silent",
+      "note": "A divided clock and its master are declared asynchronous: setup and hold between them vanish."
+    },
+    {
+      "id": "s05",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s05/constraints.sdc"
+      },
+      "expected": [
+        "SDC003"
+      ],
+      "visibility": "silent",
+      "note": "False path from the reset port hides recovery/removal checks on every asynchronous-reset flop."
+    },
+    {
+      "id": "s06",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s06/constraints.sdc"
+      },
+      "expected": [
+        "SDC004"
+      ],
+      "visibility": "silent",
+      "note": "Bare * as -to: every endpoint in the design becomes exempt, OpenSTA says nothing."
+    },
+    {
+      "id": "s07",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s07/constraints.sdc"
+      },
+      "expected": [
+        "SDC004"
+      ],
+      "visibility": "silent",
+      "note": "get_ports * as -from: broad (all port-origin paths) though narrower than a bare *. Still SDC004 (warn)."
+    },
+    {
+      "id": "s08",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s08/constraints.sdc"
+      },
+      "expected": [
+        "SDC005"
+      ],
+      "visibility": "silent",
+      "note": "Second create_clock on the same port without -add: the first clock is silently dropped."
+    },
+    {
+      "id": "s09",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s09/constraints.sdc"
+      },
+      "expected": [],
+      "visibility": "decoy",
+      "note": "Correct use: two operating modes on one port with -add, mutually exclusive by clock group."
+    },
+    {
+      "id": "s10",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s10/constraints.sdc"
+      },
+      "expected": [
+        "SDC007"
+      ],
+      "visibility": "silent",
+      "note": "Exclusive group containing a clock and the clock divided from it: they run at the same time."
+    },
+    {
+      "id": "s11",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s11/constraints.sdc"
+      },
+      "expected": [
+        "SDC007"
+      ],
+      "visibility": "silent",
+      "note": "-physically_exclusive on two clock-mux inputs: legal only if they can never coexist; changes crosstalk analysis."
+    },
+    {
+      "id": "s12",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s12/constraints.sdc"
+      },
+      "expected": [
+        "SDC008"
+      ],
+      "visibility": "loud",
+      "note": "Multicycle setup 3 with no hold adjustment: OpenSTA then reports a large fake hold violation."
+    },
+    {
+      "id": "s13",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s13/constraints.sdc"
+      },
+      "expected": [],
+      "visibility": "decoy",
+      "note": "Correct use: multicycle setup 3 paired with hold 2 on the same path."
+    },
+    {
+      "id": "s14",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s14/constraints.sdc"
+      },
+      "expected": [
+        "SDC009"
+      ],
+      "visibility": "weak",
+      "note": "Group names clk_bus which was never defined (typo of clk_bus0). OpenSTA warns but still applies the group."
+    },
+    {
+      "id": "s15",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s15/constraints.sdc"
+      },
+      "expected": [
+        "SDC011"
+      ],
+      "visibility": "silent",
+      "note": "Single -group: the lone clock becomes asynchronous to every other clock in the design."
+    },
+    {
+      "id": "s16",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s16/constraints.sdc"
+      },
+      "expected": [],
+      "visibility": "decoy",
+      "note": "No hazard from the menu: ordinary constraints incl. uncertainty, max_delay and a false path on a static strap."
+    },
+    {
+      "id": "s17",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s17/constraints.sdc"
+      },
+      "expected": [
+        "SDC001",
+        "SDC008"
+      ],
+      "visibility": "silent",
+      "note": "Two bugs together: false path between related clocks (SDC001 error; SDC002 does not apply because related clocks are already an error), plus multicycle setup without hold."
+    },
+    {
+      "id": "s18",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s18/constraints.sdc"
+      },
+      "expected": [
+        "SDC003",
+        "SDC006"
+      ],
+      "visibility": "silent",
+      "note": "Two bugs together: related clocks declared asynchronous, plus a false path on the reset."
+    },
+    {
+      "id": "s19",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s19/constraints.sdc"
+      },
+      "expected": [],
+      "visibility": "decoy",
+      "note": "Correct use: one-way multicycle with hold, and false paths in both directions between independent clocks would be flagged, so this uses clock groups instead. No hazard."
+    },
+    {
+      "id": "s20",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s20/constraints.sdc"
+      },
+      "expected": [
+        "SDC001"
+      ],
+      "visibility": "beyond_tool",
+      "note": "A foreach loop writes false paths from a clock to its own divided clocks. sicheck does not run loops (SDC900)."
+    },
+    {
+      "id": "s21",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s21/constraints.sdc"
+      },
+      "expected": [],
+      "visibility": "beyond_tool",
+      "note": "Loop that only sets input delays. Looks suspicious to a tool, but is harmless: no hazard."
+    },
+    {
+      "id": "s22",
+      "domain": "sdc",
+      "files": {
+        "constraints": "cases/s22/constraints.sdc"
+      },
+      "expected": [
+        "SDC010"
+      ],
+      "visibility": "silent",
+      "note": "Generated clock names a source object that matches no defined clock, so its master cannot be determined."
+    },
+    {
+      "id": "p01",
+      "domain": "pins",
+      "files": {
+        "liberty": "cases/p01/design.lib",
+        "lef": "cases/p01/design.lef",
+        "netlist": "cases/p01/design.v"
+      },
+      "expected": [],
+      "visibility": "decoy",
+      "note": "All three files agree."
+    },
+    {
+      "id": "p02",
+      "domain": "pins",
+      "files": {
+        "liberty": "cases/p02/design.lib",
+        "lef": "cases/p02/design.lef",
+        "netlist": "cases/p02/design.v"
+      },
+      "expected": [
+        "PIN011",
+        "PIN012"
+      ],
+      "visibility": "weak",
+      "note": "Instance u1 connects .BB, which the cell does not have; its real input B is left floating."
+    },
+    {
+      "id": "p03",
+      "domain": "pins",
+      "files": {
+        "liberty": "cases/p03/design.lib",
+        "lef": "cases/p03/design.lef",
+        "netlist": "cases/p03/design.v"
+      },
+      "expected": [
+        "PIN010"
+      ],
+      "visibility": "loud",
+      "note": "bm__inverter does not exist anywhere (typo of bm__inv)."
+    },
+    {
+      "id": "p04",
+      "domain": "pins",
+      "files": {
+        "liberty": "cases/p04/design.lib",
+        "lef": "cases/p04/design.lef",
+        "netlist": "cases/p04/design.v"
+      },
+      "expected": [
+        "PIN012"
+      ],
+      "visibility": "silent",
+      "note": "Flop u3 has no D connection at all: floating input."
+    },
+    {
+      "id": "p05",
+      "domain": "pins",
+      "files": {
+        "liberty": "cases/p05/design.lib",
+        "lef": "cases/p05/design.lef",
+        "netlist": "cases/p05/design.v"
+      },
+      "expected": [
+        "PIN005"
+      ],
+      "visibility": "silent",
+      "note": "LEF says the flop's Q pin is an input; Liberty says output."
+    },
+    {
+      "id": "p06",
+      "domain": "pins",
+      "files": {
+        "liberty": "cases/p06/design.lib",
+        "lef": "cases/p06/design.lef",
+        "netlist": "cases/p06/design.v"
+      },
+      "expected": [
+        "PIN003"
+      ],
+      "visibility": "silent",
+      "note": "Liberty has pin B on bm__and2; the LEF macro has no B."
+    },
+    {
+      "id": "p07",
+      "domain": "pins",
+      "files": {
+        "liberty": "cases/p07/design.lib",
+        "lef": "cases/p07/design.lef",
+        "netlist": "cases/p07/design.v"
+      },
+      "expected": [
+        "PIN013"
+      ],
+      "visibility": "silent",
+      "note": "Output X of u1 is connected twice in one instance."
+    },
+    {
+      "id": "p08",
+      "domain": "pins",
+      "files": {
+        "liberty": "cases/p08/design.lib",
+        "lef": "cases/p08/design.lef",
+        "netlist": "cases/p08/design.v"
+      },
+      "expected": [
+        "PIN004"
+      ],
+      "visibility": "silent",
+      "note": "LEF macro bm__inv has an extra signal pin EN that Liberty does not know."
+    }
+  ]
+}

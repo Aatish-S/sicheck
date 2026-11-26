@@ -1,0 +1,7 @@
+create_clock -name sysclk -period 8.0 [get_ports clk_in]
+create_generated_clock -name sysclk_div2 -source [get_ports clk_in] -divide_by 2 [get_pins u_div/q_reg/Q]
+set_input_delay 2.0 -clock sysclk [get_ports {din[*]}]
+set_output_delay 2.0 -clock sysclk_div2 [get_ports dout]
+set_clock_uncertainty 0.2 [get_clocks sysclk]
+set_false_path -from [get_clocks sysclk] -to [get_clocks sysclk_div2]
+set_false_path -from [get_clocks sysclk_div2] -to [get_clocks sysclk]

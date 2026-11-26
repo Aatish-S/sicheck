@@ -1,0 +1,6 @@
+create_clock -name clk_core -period 4.0 [get_ports core_clk]
+create_clock -name clk_eth -period 8.0 [get_ports eth_clk]
+create_clock -name clk_ddr -period 2.5 [get_ports ddr_clk]
+set_input_delay 1.0 -clock clk_core [get_ports host_in]
+set_output_delay 1.0 -clock clk_eth [get_ports phy_out]
+set_clock_groups -asynchronous -group [get_clocks clk_core] -group [get_clocks clk_eth] -group [get_clocks clk_ddr]

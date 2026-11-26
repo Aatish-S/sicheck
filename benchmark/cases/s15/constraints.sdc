@@ -1,0 +1,5 @@
+create_clock -name clk_a -period 10.0 [get_ports a_clk]
+create_clock -name clk_b -period 7.0 [get_ports b_clk]
+set_input_delay 1.0 -clock clk_a [get_ports x]
+set_output_delay 1.0 -clock clk_b [get_ports y]
+set_clock_groups -asynchronous -group [get_clocks clk_a]

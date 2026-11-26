@@ -1,0 +1,6 @@
+create_clock -name ref_clk -period 6.0 [get_ports ref_clk]
+create_generated_clock -name ref_clk_x2 -source [get_ports ref_clk] -multiply_by 2 [get_pins u_pll/out]
+set_input_delay 1.0 -clock ref_clk [get_ports start_in]
+set_output_delay 1.0 -clock ref_clk_x2 [get_ports done_out]
+set_clock_groups -asynchronous -group [get_clocks ref_clk] -group [get_clocks ref_clk_x2]
+set_false_path -through [get_pins u_rstgen/reset_n_reg/Q]

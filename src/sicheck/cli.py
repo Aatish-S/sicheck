@@ -74,6 +74,39 @@ def _run_pins(args) -> int:
     return 1 if any(SEVERITY_ORDER[f.severity] >= limit for f in r.findings) else 0
 
 
+def _run_bench(args) -> int:
+    from . import bench
+
+    try:
+        man = bench.load_manifest(args.dir)
+    except OSError as e:
+        print(f"sicheck bench: cannot read the benchmark in {args.dir!r}: {e}", file=sys.stderr)
+        return 2
+    if not args.target:
+        print(f"sicheck bench {args.action}: a target is required (see --help)", file=sys.stderr)
+        return 2
+    if args.action == "export":
+        for path in bench.export(man, args.target):
+            print(path)
+        return 0
+    if args.action == "baseline":
+        try:
+            print(json.dumps(bench.baseline(man, args.target), indent=2))
+        except ValueError as e:
+            print(f"sicheck bench: {e}", file=sys.stderr)
+            return 2
+        return 0
+    try:
+        with open(args.target, encoding="utf-8-sig") as fh:
+            answers = bench.parse_answers(fh.read())
+    except (OSError, ValueError) as e:
+        print(f"sicheck bench: cannot read answers: {e}", file=sys.stderr)
+        return 2
+    s = bench.score(man, answers)
+    print(json.dumps(s, indent=2) if args.json else bench.format_score(s, args.label))
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="sicheck", description="Deterministic pre-signoff checks.")
     p.add_argument("--version", action="version", version=f"sicheck {__version__}")
@@ -94,9 +127,17 @@ def main(argv=None) -> int:
         "--fail-on", choices=["error", "warn", "info", "never"], default="error",
         help="exit 1 if any finding is at least this severe (default: error)",
     )
+    b = sub.add_parser("bench", help="AI benchmark: export prompts, score answers, run baselines")
+    b.add_argument("action", choices=["export", "score", "baseline"])
+    b.add_argument("target", nargs="?", help="export: output folder; score: answers file; baseline: none|all|oracle")
+    b.add_argument("--dir", default="benchmark", help="benchmark folder (default: benchmark)")
+    b.add_argument("--json", action="store_true", help="score: machine-readable output")
+    b.add_argument("--label", default="", help="score: name of the model being scored")
     args = p.parse_args(argv)
     if args.cmd == "pins":
         return _run_pins(args)
+    if args.cmd == "bench":
+        return _run_bench(args)
 
     results = []
     for path in args.files:

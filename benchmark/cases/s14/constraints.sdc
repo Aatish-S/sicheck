@@ -1,0 +1,5 @@
+create_clock -name clk_bus0 -period 7.0 [get_ports bus_clk]
+create_clock -name clk_aux -period 9.0 [get_ports aux_clk]
+set_input_delay 1.0 -clock clk_bus0 [get_ports in1]
+set_output_delay 1.0 -clock clk_aux [get_ports out1]
+set_clock_groups -asynchronous -group [get_clocks clk_bus] -group [get_clocks clk_aux]

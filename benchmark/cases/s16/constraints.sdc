@@ -1,0 +1,8 @@
+create_clock -name clk -period 5.0 -waveform {0 2.5} [get_ports clk]
+set_clock_uncertainty -setup 0.15 [get_clocks clk]
+set_clock_latency 0.4 [get_clocks clk]
+set_input_delay 1.0 -clock clk [get_ports {rx_data[*]}]
+set_output_delay 1.0 -clock clk [get_ports {tx_data[*]}]
+set_max_delay 4.0 -from [get_ports rx_valid] -to [get_ports tx_ready]
+set_false_path -from [get_ports cfg_mode0]
+set_load 0.05 [get_ports {tx_data[*]}]

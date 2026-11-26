@@ -1,0 +1,6 @@
+create_clock -name mclk -period 4.0 [get_ports mclk]
+create_generated_clock -name mclk_div3 -source [get_ports mclk] -divide_by 3 [get_pins u_d3/cnt_reg[1]/Q]
+set_input_delay 1.0 -clock mclk [get_ports cmd]
+set_output_delay 1.0 -clock mclk_div3 [get_ports status]
+set_false_path -from [get_clocks mclk] -to [get_clocks mclk_div3]
+set_multicycle_path 4 -setup -from [get_clocks mclk_div3] -to [get_clocks mclk]
