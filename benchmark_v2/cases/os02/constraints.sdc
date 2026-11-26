@@ -1,0 +1,5 @@
+create_clock -name clk_cpu -period 5.0 [get_ports cpu_clk]
+create_clock -name clk_usb -period 20.8 [get_ports usb_clk]
+set_input_delay 1.0 -clock clk_cpu [get_ports {addr[*]}]
+set_output_delay 1.0 -clock clk_usb [get_ports usb_dp]
+set_false_path -from [get_clocks clk_cpu] -to [get_clocks clk_usb]

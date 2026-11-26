@@ -1,0 +1,100 @@
+library ("sky130_fd_sc_hd__tt_025C_1v80__pins_only") {
+  cell ("sky130_fd_sc_hd__a21oi_1") {
+    pg_pin ("VGND") { pg_type : "primary_ground"; }
+    pg_pin ("VNB") { pg_type : "backup_ground"; }
+    pg_pin ("VPB") { pg_type : "backup_power"; }
+    pg_pin ("VPWR") { pg_type : "primary_power"; }
+    pin ("A1") { direction : "input"; }
+    pin ("A2") { direction : "input"; }
+    pin ("B1") { direction : "input"; }
+    pin ("Y") { direction : "output"; }
+  }
+  cell ("sky130_fd_sc_hd__a22o_1") {
+    pg_pin ("VGND") { pg_type : "primary_ground"; }
+    pg_pin ("VNB") { pg_type : "backup_ground"; }
+    pg_pin ("VPB") { pg_type : "backup_power"; }
+    pg_pin ("VPWR") { pg_type : "primary_power"; }
+    pin ("A1") { direction : "input"; }
+    pin ("A2") { direction : "input"; }
+    pin ("B1") { direction : "input"; }
+    pin ("B2") { direction : "input"; }
+    pin ("X") { direction : "output"; }
+  }
+  cell ("sky130_fd_sc_hd__mux2_1") {
+    pg_pin ("VGND") { pg_type : "primary_ground"; }
+    pg_pin ("VNB") { pg_type : "backup_ground"; }
+    pg_pin ("VPB") { pg_type : "backup_power"; }
+    pg_pin ("VPWR") { pg_type : "primary_power"; }
+    pin ("A0") { direction : "input"; }
+    pin ("A1") { direction : "input"; }
+    pin ("S") { direction : "input"; }
+    pin ("X") { direction : "output"; }
+  }
+  cell ("sky130_fd_sc_hd__mux2i_1") {
+    pg_pin ("VGND") { pg_type : "primary_ground"; }
+    pg_pin ("VNB") { pg_type : "backup_ground"; }
+    pg_pin ("VPB") { pg_type : "backup_power"; }
+    pg_pin ("VPWR") { pg_type : "primary_power"; }
+    pin ("A0") { direction : "input"; }
+    pin ("A1") { direction : "input"; }
+    pin ("S") { direction : "input"; }
+    pin ("Y") { direction : "output"; }
+  }
+  cell ("sky130_fd_sc_hd__nand2_1") {
+    pg_pin ("VGND") { pg_type : "primary_ground"; }
+    pg_pin ("VNB") { pg_type : "backup_ground"; }
+    pg_pin ("VPB") { pg_type : "backup_power"; }
+    pg_pin ("VPWR") { pg_type : "primary_power"; }
+    pin ("A") { direction : "input"; }
+    pin ("B") { direction : "input"; }
+    pin ("Y") { direction : "output"; }
+  }
+  cell ("sky130_fd_sc_hd__nand2b_1") {
+    pg_pin ("VGND") { pg_type : "primary_ground"; }
+    pg_pin ("VNB") { pg_type : "backup_ground"; }
+    pg_pin ("VPB") { pg_type : "backup_power"; }
+    pg_pin ("VPWR") { pg_type : "primary_power"; }
+    pin ("A_N") { direction : "input"; }
+    pin ("B") { direction : "input"; }
+    pin ("Y") { direction : "output"; }
+  }
+  cell ("sky130_fd_sc_hd__nor2_1") {
+    pg_pin ("VGND") { pg_type : "primary_ground"; }
+    pg_pin ("VNB") { pg_type : "backup_ground"; }
+    pg_pin ("VPB") { pg_type : "backup_power"; }
+    pg_pin ("VPWR") { pg_type : "primary_power"; }
+    pin ("A") { direction : "input"; }
+    pin ("B") { direction : "input"; }
+    pin ("Y") { direction : "output"; }
+  }
+  cell ("sky130_fd_sc_hd__nor2b_1") {
+    pg_pin ("VGND") { pg_type : "primary_ground"; }
+    pg_pin ("VNB") { pg_type : "backup_ground"; }
+    pg_pin ("VPB") { pg_type : "backup_power"; }
+    pg_pin ("VPWR") { pg_type : "primary_power"; }
+    pin ("A") { direction : "input"; }
+    pin ("B_N") { direction : "input"; }
+    pin ("Y") { direction : "output"; }
+  }
+  cell ("sky130_fd_sc_hd__o21ai_0") {
+    pg_pin ("VGND") { pg_type : "primary_ground"; }
+    pg_pin ("VNB") { pg_type : "backup_ground"; }
+    pg_pin ("VPB") { pg_type : "backup_power"; }
+    pg_pin ("VPWR") { pg_type : "primary_power"; }
+    pin ("A1") { direction : "input"; }
+    pin ("A2") { direction : "input"; }
+    pin ("B1") { direction : "input"; }
+    pin ("Y") { direction : "output"; }
+  }
+  cell ("sky130_fd_sc_hd__o31ai_1") {
+    pg_pin ("VGND") { pg_type : "primary_ground"; }
+    pg_pin ("VNB") { pg_type : "backup_ground"; }
+    pg_pin ("VPB") { pg_type : "backup_power"; }
+    pg_pin ("VPWR") { pg_type : "primary_power"; }
+    pin ("A1") { direction : "input"; }
+    pin ("A2") { direction : "input"; }
+    pin ("A3") { direction : "input"; }
+    pin ("B1") { direction : "input"; }
+    pin ("Y") { direction : "output"; }
+  }
+}

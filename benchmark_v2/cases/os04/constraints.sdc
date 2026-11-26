@@ -1,0 +1,5 @@
+create_clock -name fast -period 3.0 [get_ports fclk]
+create_generated_clock -name slow -source [get_ports fclk] -divide_by 4 [get_pins u_clkdiv/out_reg/Q]
+set_input_delay 0.5 -clock fast [get_ports start]
+set_output_delay 0.5 -clock slow [get_ports done]
+set_clock_groups -asynchronous -group [get_clocks fast] -group [get_clocks slow]

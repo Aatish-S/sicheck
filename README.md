@@ -18,6 +18,9 @@ python -m sicheck pins --lib x.lib --lef x.lef --netlist design.v
 
 # Benchmark an AI on 30 verified cases (see benchmark/README.md)
 python -m sicheck bench export benchmark\export
+
+# Harder v2: no menu, real-size netlists (see benchmark_v2/README.md)
+python -m sicheck bench2 export benchmark_v2\export
 python -m sicheck bench score answers.json --label "model name"
 ```
 
@@ -49,6 +52,8 @@ python -m unittest discover -s tests -v
 | `src/sicheck/vparse.py` | Structural-Verilog reader: modules, ports, instances, named connections |
 | `src/sicheck/pins.py` | Pin-consistency rules PIN001-PIN015 |
 | `src/sicheck/bench.py` | AI benchmark harness: prompts, answer parsing, scoring, baselines |
+| `src/sicheck/bench2.py` | Benchmark v2 harness: no menu, location scoring, scale cases |
+| `benchmark_v2/` | 30 open-world cases + 8 real-Ibex slices (80-800 instances) with injected bugs; key checked against sicheck |
 | `benchmark/` | 30 cases with a verified answer key (`build.py` generates them and checks them against sicheck) |
 | `src/sicheck/core.py` | Analysis entry point and report provenance |
 | `src/sicheck/cli.py` | Command line |
@@ -59,7 +64,7 @@ python -m unittest discover -s tests -v
 2. Netlist-aware SDC checks (divide ratio vs RTL, unconstrained endpoints) using Yosys JSON or OpenSTA output.
 3. ~~`.lib` / `.lef` / `.v` pin-consistency checker~~ v1 done (`sicheck pins`). Next: net connectivity (driver and direction checks).
 4. Provenance runner around ORFS (tool versions, seeds, input and output hashes per run).
-5. AI layer: benchmark done (v1); next a tutor mode (`sicheck explain`) and an AI-proposes / tools-verify loop.
+5. AI layer: benchmarks done (v1 saturated at 100% by one model; v2 harder, not yet run); next a tutor mode (`sicheck explain`) and an AI-proposes / tools-verify loop.
 6. Address-map overlap (PeakRDL), CDC listing (pyslang), UPF isolation.
 
 ## Principles

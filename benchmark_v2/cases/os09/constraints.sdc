@@ -1,0 +1,5 @@
+create_clock -name clk_slow_mode -period 20.0 [get_ports mode_clk]
+create_clock -name clk_fast_mode -period 5.0 -add [get_ports mode_clk]
+set_input_delay 2.0 -clock clk_slow_mode [get_ports cfg_in]
+set_output_delay 2.0 -clock clk_slow_mode [get_ports cfg_out]
+set_clock_groups -logically_exclusive -group [get_clocks clk_slow_mode] -group [get_clocks clk_fast_mode]

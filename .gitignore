@@ -6,3 +6,4 @@ build/
 dist/
 /out/
 benchmark/export/
+benchmark_v2/export/

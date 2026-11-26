@@ -1,0 +1,779 @@
+{
+  "version": 2,
+  "cases": [
+    {
+      "id": "os01",
+      "v1_id": "s01",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "silent",
+      "expected_rules": [
+        "SDC001"
+      ],
+      "files": {
+        "constraints": "cases/os01/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC001",
+          "lines": [
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os02",
+      "v1_id": "s02",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "silent",
+      "expected_rules": [
+        "SDC001",
+        "SDC002"
+      ],
+      "files": {
+        "constraints": "cases/os02/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC001",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "rule": "SDC002",
+          "lines": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os03",
+      "v1_id": "s03",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "decoy",
+      "expected_rules": [],
+      "files": {
+        "constraints": "cases/os03/constraints.sdc"
+      },
+      "hazards": []
+    },
+    {
+      "id": "os04",
+      "v1_id": "s04",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "silent",
+      "expected_rules": [
+        "SDC006"
+      ],
+      "files": {
+        "constraints": "cases/os04/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC006",
+          "lines": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os05",
+      "v1_id": "s05",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "silent",
+      "expected_rules": [
+        "SDC003"
+      ],
+      "files": {
+        "constraints": "cases/os05/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC003",
+          "lines": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os06",
+      "v1_id": "s06",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "silent",
+      "expected_rules": [
+        "SDC004"
+      ],
+      "files": {
+        "constraints": "cases/os06/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC004",
+          "lines": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os07",
+      "v1_id": "s07",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "silent",
+      "expected_rules": [
+        "SDC004"
+      ],
+      "files": {
+        "constraints": "cases/os07/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC004",
+          "lines": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os08",
+      "v1_id": "s08",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "silent",
+      "expected_rules": [
+        "SDC005"
+      ],
+      "files": {
+        "constraints": "cases/os08/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC005",
+          "lines": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os09",
+      "v1_id": "s09",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "decoy",
+      "expected_rules": [],
+      "files": {
+        "constraints": "cases/os09/constraints.sdc"
+      },
+      "hazards": []
+    },
+    {
+      "id": "os10",
+      "v1_id": "s10",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "silent",
+      "expected_rules": [
+        "SDC007"
+      ],
+      "files": {
+        "constraints": "cases/os10/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC007",
+          "lines": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os11",
+      "v1_id": "s11",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "silent",
+      "expected_rules": [
+        "SDC007"
+      ],
+      "files": {
+        "constraints": "cases/os11/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC007",
+          "lines": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os12",
+      "v1_id": "s12",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "loud",
+      "expected_rules": [
+        "SDC008"
+      ],
+      "files": {
+        "constraints": "cases/os12/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC008",
+          "lines": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os13",
+      "v1_id": "s13",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "decoy",
+      "expected_rules": [],
+      "files": {
+        "constraints": "cases/os13/constraints.sdc"
+      },
+      "hazards": []
+    },
+    {
+      "id": "os14",
+      "v1_id": "s14",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "weak",
+      "expected_rules": [
+        "SDC009"
+      ],
+      "files": {
+        "constraints": "cases/os14/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC009",
+          "lines": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os15",
+      "v1_id": "s15",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "silent",
+      "expected_rules": [
+        "SDC011"
+      ],
+      "files": {
+        "constraints": "cases/os15/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC011",
+          "lines": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os16",
+      "v1_id": "s16",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "decoy",
+      "expected_rules": [],
+      "files": {
+        "constraints": "cases/os16/constraints.sdc"
+      },
+      "hazards": []
+    },
+    {
+      "id": "os17",
+      "v1_id": "s17",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "silent",
+      "expected_rules": [
+        "SDC001",
+        "SDC008"
+      ],
+      "files": {
+        "constraints": "cases/os17/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC001",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "rule": "SDC008",
+          "lines": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os18",
+      "v1_id": "s18",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "silent",
+      "expected_rules": [
+        "SDC003",
+        "SDC006"
+      ],
+      "files": {
+        "constraints": "cases/os18/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC003",
+          "lines": [
+            6
+          ]
+        },
+        {
+          "rule": "SDC006",
+          "lines": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os19",
+      "v1_id": "s19",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "decoy",
+      "expected_rules": [],
+      "files": {
+        "constraints": "cases/os19/constraints.sdc"
+      },
+      "hazards": []
+    },
+    {
+      "id": "os20",
+      "v1_id": "s20",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "beyond_tool",
+      "expected_rules": [
+        "SDC001"
+      ],
+      "files": {
+        "constraints": "cases/os20/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC001",
+          "lines": [
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os21",
+      "v1_id": "s21",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "beyond_tool",
+      "expected_rules": [],
+      "files": {
+        "constraints": "cases/os21/constraints.sdc"
+      },
+      "hazards": []
+    },
+    {
+      "id": "os22",
+      "v1_id": "s22",
+      "track": "O",
+      "domain": "sdc",
+      "visibility": "silent",
+      "expected_rules": [
+        "SDC010"
+      ],
+      "files": {
+        "constraints": "cases/os22/constraints.sdc"
+      },
+      "hazards": [
+        {
+          "rule": "SDC010",
+          "lines": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "op01",
+      "v1_id": "p01",
+      "track": "O",
+      "domain": "pins",
+      "visibility": "decoy",
+      "expected_rules": [],
+      "files": {
+        "liberty": "cases\\op01/cells.lib",
+        "lef": "cases\\op01/cells.lef",
+        "netlist": "cases\\op01/netlist.v"
+      },
+      "expected": []
+    },
+    {
+      "id": "op02",
+      "v1_id": "p02",
+      "track": "O",
+      "domain": "pins",
+      "visibility": "weak",
+      "expected_rules": [
+        "PIN011",
+        "PIN012"
+      ],
+      "files": {
+        "liberty": "cases\\op02/cells.lib",
+        "lef": "cases\\op02/cells.lef",
+        "netlist": "cases\\op02/netlist.v"
+      },
+      "expected": [
+        "u1"
+      ]
+    },
+    {
+      "id": "op03",
+      "v1_id": "p03",
+      "track": "O",
+      "domain": "pins",
+      "visibility": "loud",
+      "expected_rules": [
+        "PIN010"
+      ],
+      "files": {
+        "liberty": "cases\\op03/cells.lib",
+        "lef": "cases\\op03/cells.lef",
+        "netlist": "cases\\op03/netlist.v"
+      },
+      "expected": [
+        "u2"
+      ]
+    },
+    {
+      "id": "op04",
+      "v1_id": "p04",
+      "track": "O",
+      "domain": "pins",
+      "visibility": "silent",
+      "expected_rules": [
+        "PIN012"
+      ],
+      "files": {
+        "liberty": "cases\\op04/cells.lib",
+        "lef": "cases\\op04/cells.lef",
+        "netlist": "cases\\op04/netlist.v"
+      },
+      "expected": [
+        "u3"
+      ]
+    },
+    {
+      "id": "op05",
+      "v1_id": "p05",
+      "track": "O",
+      "domain": "pins",
+      "visibility": "silent",
+      "expected_rules": [
+        "PIN005"
+      ],
+      "files": {
+        "liberty": "cases\\op05/cells.lib",
+        "lef": "cases\\op05/cells.lef",
+        "netlist": "cases\\op05/netlist.v"
+      },
+      "expected": [
+        "bm__dff"
+      ]
+    },
+    {
+      "id": "op06",
+      "v1_id": "p06",
+      "track": "O",
+      "domain": "pins",
+      "visibility": "silent",
+      "expected_rules": [
+        "PIN003"
+      ],
+      "files": {
+        "liberty": "cases\\op06/cells.lib",
+        "lef": "cases\\op06/cells.lef",
+        "netlist": "cases\\op06/netlist.v"
+      },
+      "expected": [
+        "bm__and2"
+      ]
+    },
+    {
+      "id": "op07",
+      "v1_id": "p07",
+      "track": "O",
+      "domain": "pins",
+      "visibility": "silent",
+      "expected_rules": [
+        "PIN013"
+      ],
+      "files": {
+        "liberty": "cases\\op07/cells.lib",
+        "lef": "cases\\op07/cells.lef",
+        "netlist": "cases\\op07/netlist.v"
+      },
+      "expected": [
+        "u1"
+      ]
+    },
+    {
+      "id": "op08",
+      "v1_id": "p08",
+      "track": "O",
+      "domain": "pins",
+      "visibility": "silent",
+      "expected_rules": [
+        "PIN004"
+      ],
+      "files": {
+        "liberty": "cases\\op08/cells.lib",
+        "lef": "cases\\op08/cells.lef",
+        "netlist": "cases\\op08/netlist.v"
+      },
+      "expected": [
+        "bm__inv"
+      ]
+    },
+    {
+      "id": "t01",
+      "track": "T",
+      "domain": "pins",
+      "instances": 80,
+      "bugs": {},
+      "files": {
+        "liberty": "cases/t01/cells.lib",
+        "lef": "cases/t01/cells.lef",
+        "netlist": "cases/t01/netlist.v"
+      },
+      "expected": [],
+      "expected_rules": [],
+      "visibility": "decoy"
+    },
+    {
+      "id": "t02",
+      "track": "T",
+      "domain": "pins",
+      "instances": 80,
+      "bugs": {
+        "rename_input": 1,
+        "omit_input": 1,
+        "dup_pin": 1
+      },
+      "files": {
+        "liberty": "cases/t02/cells.lib",
+        "lef": "cases/t02/cells.lef",
+        "netlist": "cases/t02/netlist.v"
+      },
+      "expected": [
+        "_21304_",
+        "_21320_",
+        "_21353_"
+      ],
+      "expected_rules": [
+        "PIN011",
+        "PIN012",
+        "PIN013"
+      ],
+      "visibility": "injected"
+    },
+    {
+      "id": "t03",
+      "track": "T",
+      "domain": "pins",
+      "instances": 300,
+      "bugs": {},
+      "files": {
+        "liberty": "cases/t03/cells.lib",
+        "lef": "cases/t03/cells.lef",
+        "netlist": "cases/t03/netlist.v"
+      },
+      "expected": [],
+      "expected_rules": [],
+      "visibility": "decoy"
+    },
+    {
+      "id": "t04",
+      "track": "T",
+      "domain": "pins",
+      "instances": 300,
+      "bugs": {
+        "rename_input": 1,
+        "rename_output": 1,
+        "omit_input": 1,
+        "dup_pin": 1,
+        "unknown_cell": 1
+      },
+      "files": {
+        "liberty": "cases/t04/cells.lib",
+        "lef": "cases/t04/cells.lef",
+        "netlist": "cases/t04/netlist.v"
+      },
+      "expected": [
+        "_15298_",
+        "_15399_",
+        "_15410_",
+        "_15416_",
+        "_15530_"
+      ],
+      "expected_rules": [
+        "PIN010",
+        "PIN011",
+        "PIN012",
+        "PIN013"
+      ],
+      "visibility": "injected"
+    },
+    {
+      "id": "t05",
+      "track": "T",
+      "domain": "pins",
+      "instances": 300,
+      "bugs": {
+        "lef_dir": 2,
+        "lef_missing_pin": 1,
+        "lef_extra_pin": 1
+      },
+      "files": {
+        "liberty": "cases/t05/cells.lib",
+        "lef": "cases/t05/cells.lef",
+        "netlist": "cases/t05/netlist.v"
+      },
+      "expected": [
+        "sky130_fd_sc_hd__a2111oi_0",
+        "sky130_fd_sc_hd__a21boi_0",
+        "sky130_fd_sc_hd__a21oi_1",
+        "sky130_fd_sc_hd__mux2i_1"
+      ],
+      "expected_rules": [
+        "PIN003",
+        "PIN004",
+        "PIN005"
+      ],
+      "visibility": "injected"
+    },
+    {
+      "id": "t06",
+      "track": "T",
+      "domain": "pins",
+      "instances": 800,
+      "bugs": {
+        "rename_input": 2,
+        "omit_input": 2,
+        "dup_pin": 1,
+        "unknown_cell": 1
+      },
+      "files": {
+        "liberty": "cases/t06/cells.lib",
+        "lef": "cases/t06/cells.lef",
+        "netlist": "cases/t06/netlist.v"
+      },
+      "expected": [
+        "_19439_",
+        "_19666_",
+        "_19677_",
+        "_19725_",
+        "_19914_",
+        "_20107_"
+      ],
+      "expected_rules": [
+        "PIN010",
+        "PIN011",
+        "PIN012",
+        "PIN013"
+      ],
+      "visibility": "injected"
+    },
+    {
+      "id": "t07",
+      "track": "T",
+      "domain": "pins",
+      "instances": 800,
+      "bugs": {},
+      "files": {
+        "liberty": "cases/t07/cells.lib",
+        "lef": "cases/t07/cells.lef",
+        "netlist": "cases/t07/netlist.v"
+      },
+      "expected": [],
+      "expected_rules": [],
+      "visibility": "decoy"
+    },
+    {
+      "id": "t08",
+      "track": "T",
+      "domain": "pins",
+      "instances": 800,
+      "bugs": {
+        "rename_input": 1,
+        "omit_input": 1,
+        "unknown_cell": 1,
+        "lef_dir": 1,
+        "lef_missing_pin": 1,
+        "lef_extra_pin": 1
+      },
+      "files": {
+        "liberty": "cases/t08/cells.lib",
+        "lef": "cases/t08/cells.lef",
+        "netlist": "cases/t08/netlist.v"
+      },
+      "expected": [
+        "_16605_",
+        "_16725_",
+        "_16939_",
+        "sky130_fd_sc_hd__a31oi_1",
+        "sky130_fd_sc_hd__a32o_1",
+        "sky130_fd_sc_hd__o221ai_1"
+      ],
+      "expected_rules": [
+        "PIN003",
+        "PIN004",
+        "PIN005",
+        "PIN010",
+        "PIN011",
+        "PIN012"
+      ],
+      "visibility": "injected"
+    }
+  ]
+}

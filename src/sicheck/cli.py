@@ -107,6 +107,42 @@ def _run_bench(args) -> int:
     return 0
 
 
+def _run_bench2(args) -> int:
+    from . import bench2
+
+    try:
+        man = bench2.load_manifest(args.dir)
+    except (OSError, ValueError) as e:
+        print(f"sicheck bench2: cannot read the benchmark in {args.dir!r}: {e}", file=sys.stderr)
+        return 2
+    if not args.targets:
+        print(f"sicheck bench2 {args.action}: a target is required (see --help)", file=sys.stderr)
+        return 2
+    if args.action == "export":
+        for path in bench2.export(man, args.targets[0]):
+            print(path)
+        return 0
+    if args.action == "baseline":
+        try:
+            print(json.dumps(bench2.baseline(man, args.targets[0]), indent=2))
+        except ValueError as e:
+            print(f"sicheck bench2: {e}", file=sys.stderr)
+            return 2
+        return 0
+    try:
+        texts = []
+        for path in args.targets:
+            with open(path, encoding="utf-8-sig") as fh:
+                texts.append(fh.read())
+        answers = bench2.merge_answers(texts)
+    except (OSError, ValueError) as e:
+        print(f"sicheck bench2: cannot read answers: {e}", file=sys.stderr)
+        return 2
+    s = bench2.score(man, answers)
+    print(json.dumps(s, indent=2) if args.json else bench2.format_score(s, args.label))
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="sicheck", description="Deterministic pre-signoff checks.")
     p.add_argument("--version", action="version", version=f"sicheck {__version__}")
@@ -133,7 +169,16 @@ def main(argv=None) -> int:
     b.add_argument("--dir", default="benchmark", help="benchmark folder (default: benchmark)")
     b.add_argument("--json", action="store_true", help="score: machine-readable output")
     b.add_argument("--label", default="", help="score: name of the model being scored")
+    b2 = sub.add_parser("bench2", help="benchmark v2: no menu, location scoring, real-size netlists")
+    b2.add_argument("action", choices=["export", "score", "baseline"])
+    b2.add_argument("targets", nargs="*", help="export: output folder; score: answers file(s), merged; "
+                                                "baseline: none|all|sicheck")
+    b2.add_argument("--dir", default="benchmark_v2", help="benchmark folder (default: benchmark_v2)")
+    b2.add_argument("--json", action="store_true", help="score: machine-readable output")
+    b2.add_argument("--label", default="", help="score: name of the model being scored")
     args = p.parse_args(argv)
+    if args.cmd == "bench2":
+        return _run_bench2(args)
     if args.cmd == "pins":
         return _run_pins(args)
     if args.cmd == "bench":

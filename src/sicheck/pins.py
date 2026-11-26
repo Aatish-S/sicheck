@@ -23,6 +23,7 @@ class PinResult:
     inputs: list = field(default_factory=list)  # {path, kind, sha256, bytes}
     findings: list = field(default_factory=list)
     coverage: dict = field(default_factory=dict)
+    detail: list = field(default_factory=list)  # per offending object, see check(); not part of the JSON report
 
     def counts(self) -> dict:
         c = {"error": 0, "warn": 0, "info": 0}
@@ -83,9 +84,16 @@ def _lef_cell(m) -> _Cell:
     )
 
 
-def check(libs: dict, lefs: dict, nets: list) -> tuple:
-    """libs/lefs: {path: {cell: obj}}; nets: [(path, Netlist)]. Returns (findings, coverage)."""
+def check(libs: dict, lefs: dict, nets: list, detail: list | None = None) -> tuple:
+    """libs/lefs: {path: {cell: obj}}; nets: [(path, Netlist)]. Returns (findings, coverage).
+
+    If ``detail`` is a list, one dict {rule, subject, pin} is appended per offending object (an instance name for
+    netlist rules, a cell name for Liberty/LEF rules). Findings stay aggregated; this is for benchmark checking."""
     out: list = []
+
+    def note(rule, subject, pin=""):
+        if detail is not None:
+            detail.append({"rule": rule, "subject": subject, "pin": pin})
 
     def add(rule, sev, where, line, msg, why="", fix="", snip=""):
         out.append(Finding(rule, sev, line, msg, why, fix, snip, where))
@@ -123,12 +131,14 @@ def check(libs: dict, lefs: dict, nets: list) -> tuple:
                     f"Cell {name} is in the Liberty file but has no LEF macro",
                     "Placement and routing cannot use a cell with a timing model but no physical abstract.",
                     "Add the macro to the LEF, or remove the cell from the library.")
+                note("PIN001", name)
                 continue
             ec = lef_cells[name]
             where = lef_src[name]
             for p in sorted(set(lc.pins) - set(ec.pins)):
                 if p in lc.buses:
                     continue
+                note("PIN003", name, p)
                 add("PIN003", "error", where, lef_line[name],
                     f"{name}: Liberty pin {p} ({lc.pins[p] or '?'}) is missing from the LEF macro",
                     "The pin has timing but no physical shape, so it cannot be routed.",
@@ -136,6 +146,7 @@ def check(libs: dict, lefs: dict, nets: list) -> tuple:
             for p in sorted(set(ec.pins) - set(lc.pins)):
                 if any(q.startswith(p + "[") for q in lc.pins) or p in lc.buses:
                     continue
+                note("PIN004", name, p)
                 add("PIN004", "error", where, lef_line[name],
                     f"{name}: LEF pin {p} ({ec.pins[p] or '?'}) has no Liberty pin",
                     "The pin exists physically but the timer has no arc or direction for it.",
@@ -143,12 +154,14 @@ def check(libs: dict, lefs: dict, nets: list) -> tuple:
             for p in sorted(set(lc.pins) & set(ec.pins)):
                 a, b = lc.pins[p], ec.pins[p]
                 if a and b and a != "internal" and a != b:
+                    note("PIN005", name, p)
                     add("PIN005", "error", where, lef_line[name],
                         f"{name}: pin {p} is {a} in Liberty but {b} in LEF",
                         "Opposite views of one pin: tools may connect or time it the wrong way round.",
                         "Correct whichever file is wrong.")
             if lc.power != ec.power:
                 diff = sorted(lc.power ^ ec.power)
+                note("PIN006", name)
                 add("PIN006", "warn", where, lef_line[name],
                     f"{name}: power/ground pins differ between Liberty and LEF: {', '.join(diff)}",
                     "Power-pin names must match for power connection and UPF checks.",
@@ -229,6 +242,8 @@ def check(libs: dict, lefs: dict, nets: list) -> tuple:
                    "STA cannot time through a cell with no Liberty model.", "Add the Liberty file for it."),
     }
     for (rule, cell, pin), hits in sorted(agg.items()):
+        for _, _, inst_name in hits:
+            note(rule, inst_name, pin)
         sev, msg, why, fix = text[rule]
         where, line, _ = hits[0]
         ex = ", ".join(i for _, _, i in hits[:_MAX_EXAMPLES])
@@ -273,5 +288,5 @@ def analyze(lib_paths=(), lef_paths=(), netlist_paths=()) -> PinResult:
                 lefs[p] = scan_lef(text)
             else:
                 nets.append((p, parse_verilog(text)))
-    res.findings, res.coverage = check(libs, lefs, nets)
+    res.findings, res.coverage = check(libs, lefs, nets, res.detail)
     return res

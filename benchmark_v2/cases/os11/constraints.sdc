@@ -1,0 +1,5 @@
+create_clock -name osc_a -period 10.0 [get_ports osc_a]
+create_clock -name osc_b -period 12.5 [get_ports osc_b]
+set_input_delay 1.0 -clock osc_a [get_ports d_in]
+set_output_delay 1.0 -clock osc_b [get_ports d_out]
+set_clock_groups -physically_exclusive -group [get_clocks osc_a] -group [get_clocks osc_b]

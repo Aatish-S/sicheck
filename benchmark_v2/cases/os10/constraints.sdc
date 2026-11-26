@@ -1,0 +1,5 @@
+create_clock -name pclk -period 6.0 [get_ports pclk]
+create_generated_clock -name pclk_half -source [get_ports pclk] -divide_by 2 [get_pins u_pdiv/q_reg/Q]
+set_input_delay 1.0 -clock pclk [get_ports req_in]
+set_output_delay 1.0 -clock pclk_half [get_ports resp_out]
+set_clock_groups -logically_exclusive -group [get_clocks pclk] -group [get_clocks pclk_half]
