@@ -1,0 +1,18 @@
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+=== CASE bidir_fp_one
+--- check_setup -verbose
+--- clocks
+  clk_a
+  clk_b
+--- setup ra->rb (forward)
+No paths found.
+
+--- setup rc->rd (reverse)
+max_delay/setup group clk_a
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+rd/D (sky130_fd_sc_hd__dfxtp_1)        49.89   49.27    0.62 (MET)
+

@@ -1,0 +1,15 @@
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+=== CASE sync_physically_excl
+--- check_setup -verbose
+Warning: There is 1 input port missing set_input_delay.
+  clk_b
+--- clocks
+  clk_a
+  clk_div2
+--- setup ra->rb
+No paths found.
+
+--- hold ra->rb
+No paths found.
+

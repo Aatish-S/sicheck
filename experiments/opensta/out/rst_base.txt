@@ -1,0 +1,22 @@
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+=== CASE rst_base
+--- check_setup -verbose
+--- clocks
+  clk_a
+--- recovery (max) at ra/RESET_B
+max_delay/setup group asynchronous
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+ra/RESET_B (sky130_fd_sc_hd__dfrtp_1)   10.23    1.00    9.23 (MET)
+
+--- removal (min) at ra/RESET_B
+min_delay/hold group asynchronous
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+ra/RESET_B (sky130_fd_sc_hd__dfrtp_1)    0.30    1.00    0.70 (MET)
+

@@ -6,14 +6,14 @@ All rules are deterministic. Severity: **error** = almost certainly a bug, **war
 | ID | Sev | What it flags | Why it matters | OpenSTA behaviour (tested?) |
 |---|---|---|---|---|
 | SDC001 | error / warn | `set_false_path` between two clocks. Error if the clocks share a source (synchronous), warn otherwise | Deletes every check between the clocks, including non-synchroniser paths and bounded crossings | Silent, tested |
-| SDC002 | warn | Clock-to-clock false path in one direction only (reverse missing, not covered by a clock group) | Reverse direction stays timed against an unrelated edge | Not tested |
-| SDC003 | warn | False path touching a reset-like name (`rst`, `reset`) | Hides reset recovery/removal | Not tested |
-| SDC004 | error | Bare `*` as `-from` / `-to` of a false path | Removes timing for every start/end point | Not tested |
+| SDC002 | warn | Clock-to-clock false path in one direction only (reverse missing, not covered by a clock group) | Reverse direction stays timed against an unrelated edge | Silent, tested |
+| SDC003 | warn | False path touching a reset-like name (`rst`, `reset`) | Hides reset recovery/removal | Silent, tested |
+| SDC004 | error / warn | Bare `*` as `-from` / `-to` of a false path (error); `get_ports *` and similar (warn) | Bare `*` removes timing for every start/end point; `get_ports *` only port-origin paths | Silent, tested |
 | SDC005 | error | `create_clock` / `create_generated_clock` on an existing clock source without `-add` | Earlier clock is silently dropped | Silent at definition, tested |
 | SDC006 | error | `set_clock_groups -asynchronous` separating clocks that share a source | Deletes setup and hold between synchronous clocks | Silent, tested |
-| SDC007 | error / warn | Exclusive group containing a clock and its own generated clock (error); any `-physically_exclusive` (warn, also drops crosstalk analysis) | A clock and its divided clock coexist; physical exclusivity changes SI analysis | Not tested |
+| SDC007 | error / warn | Exclusive group containing a clock and its own generated clock (error); any `-physically_exclusive` (warn, also drops crosstalk analysis) | A clock and its divided clock coexist; physical exclusivity changes SI analysis | Paths: silent, tested. Crosstalk part: not testable in OpenSTA |
 | SDC008 | warn / info | `set_multicycle_path N -setup` with N>1 and no `-hold N-1` on the same path | Fake hold violation, tempts people to waive hold | **Loud, not silent**, tested |
-| SDC009 | warn | `set_clock_groups` naming a clock that is not defined | Intended exclusion not applied | Not tested |
+| SDC009 | warn | `set_clock_groups` naming a clock that is not defined | OpenSTA warns (STA-0351) but applies it; the surviving lone group goes async to all other clocks | Warned, effect wider, tested |
 | SDC010 | info | Generated clock whose master could not be resolved | Relationship rules treat it as an independent root | n/a |
 | SDC900 | warn / info | Command or dynamic Tcl that could not be evaluated | Constraints in it were NOT checked. Coverage is reported on every run | n/a |
 

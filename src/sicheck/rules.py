@@ -89,14 +89,24 @@ def check(model: SdcModel) -> list:
 
     # SDC003 / SDC004: what the false path actually selects ------------------
     for fp in model.false_paths:
-        wild = [n for ep in (fp.from_, fp.to) for n in ep.names if n == "*"]
-        if wild:
+        wild = [(k, n) for ep in (fp.from_, fp.to) for k, n in zip(ep.kinds, ep.names) if n == "*"]
+        bare = [k for k, n in wild if k == "unknown"]
+        scoped = sorted({k for k, n in wild if k != "unknown"})
+        if bare:
             out.append(Finding(
                 "SDC004", "error", fp.line,
                 "False path uses a bare '*' wildcard on -from/-to",
-                "A bare wildcard selects every start or end point in the design, removing far more timing "
-                "checks than intended.",
+                "A bare wildcard selects every start or end point in the design. OpenSTA removed all "
+                "register-to-register paths and gave no warning for '-to *'.",
                 "Name the specific ports, pins or clocks.",
+                fp.raw))
+        elif scoped:
+            out.append(Finding(
+                "SDC004", "warn", fp.line,
+                f"False path selects every {'/'.join(scoped)} with a '*' pattern",
+                "Every object of that kind becomes an exempt start or end point. Broad, rarely intended, and "
+                "OpenSTA reports nothing about it.",
+                "Name the specific objects, or add a filter.",
                 fp.raw))
         hits = []
         for label, ep in (("-from", fp.from_), ("-through", None), ("-to", fp.to)):
@@ -136,8 +146,9 @@ def check(model: SdcModel) -> list:
             out.append(Finding(
                 "SDC009", "warn", cg.line,
                 f"set_clock_groups names undefined clock(s): {', '.join(unknown[:4])}",
-                "A group that references a clock that does not exist has no effect (or is an error, depending "
-                "on the tool). The intended exclusion is not applied.",
+                "OpenSTA warns (STA-0351) but still applies the command. The empty group is dropped and a "
+                "lone remaining group makes its clock asynchronous to every other clock, so the effect is "
+                "wider than the typo suggests.",
                 "Check the clock name, and that the clock is defined before this command.",
                 cg.raw))
         sync, nested = [], []
@@ -169,9 +180,10 @@ def check(model: SdcModel) -> list:
         if cg.mode == "physically_exclusive" and not nested:
             out.append(Finding(
                 "SDC007", "warn", cg.line,
-                "-physically_exclusive also disables crosstalk analysis between these clocks",
-                "Unlike -logically_exclusive, physically exclusive clocks are assumed never to be on the die at "
-                "the same time, so signal-integrity interaction between them is dropped as well.",
+                "-physically_exclusive removes these clocks' paths and, by definition, their crosstalk",
+                "OpenSTA times it exactly like -logically_exclusive (verified). Physically exclusive clocks are "
+                "defined as never on the die together, so tools with signal-integrity analysis also drop "
+                "crosstalk between them (not verifiable in OpenSTA).",
                 "Use -logically_exclusive unless the clocks genuinely can never coexist.",
                 cg.raw))
 

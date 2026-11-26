@@ -1,0 +1,17 @@
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+=== CASE async_fp_star_from
+--- check_setup -verbose
+Warning: There are 3 unconstrained endpoints.
+  q
+  ra/D
+  rb/D
+--- clocks
+  clk_a
+  clk_b
+--- setup ra->rb
+No paths found.
+
+--- hold ra->rb
+No paths found.
+
