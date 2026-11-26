@@ -21,9 +21,13 @@ class Finding:
     why: str = ""
     fix: str = ""
     snippet: str = ""
+    where: str = ""  # input file the finding is about (set by multi-file checkers)
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        d = asdict(self)
+        if not d["where"]:
+            del d["where"]  # keep single-file (SDC) reports unchanged
+        return d
 
 
 def _pairs_text(pairs, limit: int = 4) -> str:

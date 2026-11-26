@@ -1,0 +1,51 @@
+MACRO mini__and2_1
+  PIN A
+    DIRECTION INPUT ;
+  END A
+  PIN B
+    DIRECTION INPUT ;
+  END B
+  PIN X
+    DIRECTION OUTPUT ;
+  END X
+  PIN VPWR
+    DIRECTION INOUT ;
+    USE POWER ;
+  END VPWR
+  PIN VGND
+    DIRECTION INOUT ;
+    USE GROUND ;
+  END VGND
+END mini__and2_1
+MACRO mini__dir
+  PIN A
+    DIRECTION OUTPUT ;
+  END A
+  PIN Y
+    DIRECTION OUTPUT ;
+  END Y
+END mini__dir
+MACRO mini__pgdiff
+  PIN A
+    DIRECTION INPUT ;
+  END A
+  PIN VPWR
+    DIRECTION INOUT ;
+    USE POWER ;
+  END VPWR
+  PIN VPB
+    DIRECTION INOUT ;
+    USE POWER ;
+  END VPB
+END mini__pgdiff
+MACRO mini__extra
+  PIN A
+    DIRECTION INPUT ;
+  END A
+  PIN W
+    DIRECTION OUTPUT ;
+  END W
+END mini__extra
+MACRO mini__fill_1
+END mini__fill_1
+END LIBRARY

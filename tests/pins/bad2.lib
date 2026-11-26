@@ -1,0 +1,6 @@
+library ("bad2") {
+    cell ("mini__and2_1") {
+        pin ("A") { direction : "input"; }
+        pin ("X") { direction : "output"; }
+    }
+}

@@ -1,0 +1,78 @@
+VERSION 5.7 ;
+# MACRO commented_out
+MACRO mini__and2_1
+  CLASS CORE ;
+  PIN A
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER li1 ;
+        RECT 0 0 1 1 ;
+    END
+  END A
+  PIN B
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END B
+  PIN X
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END X
+  PIN VPWR
+    DIRECTION INOUT ;
+    USE POWER ;
+  END VPWR
+  PIN VGND
+    DIRECTION INOUT ;
+    USE GROUND ;
+  END VGND
+END mini__and2_1
+MACRO mini__inv_1
+  PIN A
+    DIRECTION INPUT ;
+  END A
+  PIN Y
+    DIRECTION OUTPUT ;
+  END Y
+  PIN VPWR
+    DIRECTION INOUT ;
+    USE POWER ;
+  END VPWR
+  PIN VGND
+    DIRECTION INOUT ;
+    USE GROUND ;
+  END VGND
+END mini__inv_1
+MACRO mini__lat_1
+  PIN Q
+    DIRECTION OUTPUT TRISTATE ;
+  END Q
+  PIN VPWR
+    DIRECTION INOUT ;
+    USE POWER ;
+  END VPWR
+  PIN VGND
+    DIRECTION INOUT ;
+    USE GROUND ;
+  END VGND
+END mini__lat_1
+MACRO mini__mem_1
+  PIN d[0]
+    DIRECTION INPUT ;
+  END d[0]
+  PIN d[1]
+    DIRECTION INPUT ;
+  END d[1]
+  PIN q
+    DIRECTION OUTPUT ;
+  END q
+  PIN VPWR
+    DIRECTION INOUT ;
+    USE POWER ;
+  END VPWR
+  PIN VGND
+    DIRECTION INOUT ;
+    USE GROUND ;
+  END VGND
+END mini__mem_1
+END LIBRARY

@@ -1,0 +1,25 @@
+library ("bad") {
+    cell ("mini__and2_1") {
+        pg_pin ("VPWR") { pg_type : "primary_power"; }
+        pg_pin ("VGND") { pg_type : "primary_ground"; }
+        pin ("A") { direction : "input"; }
+        pin ("B") { direction : "input"; }
+        pin ("X") { direction : "output"; }
+    }
+    cell ("mini__only_lib") {
+        pin ("A") { direction : "input"; }
+    }
+    cell ("mini__dir") {
+        pin ("A") { direction : "input"; }
+        pin ("Y") { direction : "output"; }
+    }
+    cell ("mini__pgdiff") {
+        pg_pin ("VPWR") { pg_type : "primary_power"; }
+        pg_pin ("VGND") { pg_type : "primary_ground"; }
+        pin ("A") { direction : "input"; }
+    }
+    cell ("mini__extra") {
+        pin ("A") { direction : "input"; }
+        pin ("Z") { direction : "output"; }
+    }
+}

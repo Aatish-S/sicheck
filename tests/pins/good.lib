@@ -1,0 +1,46 @@
+/* Hand-made miniature Liberty file in the same syntax shape as the real sky130 library.
+   A comment containing a brace { and a keyword: cell ("not_a_cell") { */
+library ("mini") {
+    define(def_sim_opt,library,string);
+    technology("cmos");
+    cell ("mini__and2_1") {
+        pg_pin ("VPWR") { pg_type : "primary_power"; }
+        pg_pin ("VGND") { pg_type : "primary_ground"; }
+        pin ("A") { direction : "input"; capacitance : 0.002; }
+        pin ("B") { direction : "input"; }
+        pin ("X") {
+            direction : "output";
+            function : "(A&B)";
+            timing () {
+                related_pin : "A";
+                cell_rise ("t") {
+                    values("0.1, 0.2", \
+                           "0.3, 0.4 }"); /* a brace inside a string must not close anything */
+                }
+            }
+        }
+    }
+    cell ("mini__inv_1") {
+        pg_pin ("VPWR") { pg_type : "primary_power"; }
+        pg_pin ("VGND") { pg_type : "primary_ground"; }
+        pin ("A") { direction : "input"; }
+        pin ("Y") { direction : "output"; }
+    }
+    cell ("mini__lat_1") {
+        pg_pin ("VPWR") { pg_type : "primary_power"; }
+        pg_pin ("VGND") { pg_type : "primary_ground"; }
+        pin ("Q") { direction : "output"; }
+        pin ("M0") { direction : "internal"; }
+    }
+    cell ("mini__mem_1") {
+        pg_pin ("VPWR") { pg_type : "primary_power"; }
+        pg_pin ("VGND") { pg_type : "primary_ground"; }
+        bus ("d") {
+            bus_type : "bus2";
+            direction : "input";
+            pin ("d[0]") { capacitance : 0.1; }
+            pin ("d[1]") { capacitance : 0.1; }
+        }
+        pin ("q") { direction : "output"; }
+    }
+}

@@ -1,0 +1,16 @@
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+=== CASE badpin
+[WARNING STA-0201] t_badpin.v line 2, instance r port DX not found.
+linked ok
+--- check_setup -verbose
+Warning: There is 1 unconstrained endpoint.
+  r/D
+--- setup path to q
+max_delay/setup group clk
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+q (output)                              9.00    0.26    8.74 (MET)
+

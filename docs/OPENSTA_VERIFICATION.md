@@ -38,3 +38,14 @@ That is the whole reason a separate checker is worth building, so we tested it i
 * Untestable here: the crosstalk half of SDC007 (no signal-integrity analysis in this OpenSTA run).
 * Single-group `set_clock_groups` silently removes paths in every mode tested: now rule SDC011.
 * Not tested at all: Gemini's catalogue row #15 (wrong divide ratio vs RTL). It needs a netlist-aware check.
+
+## Netlist pin mistakes (for `sicheck pins`)
+
+Same method, small Sky130 flop netlists in `experiments/opensta/pins/` (`bash run.sh` in WSL), 2026-11-27.
+
+| Case | Mistake | What OpenROAD did | Verdict |
+|---|---|---|---|
+| clean | none | links, `check_setup` silent, path to q +8.74 ns | baseline |
+| badpin | `.DX(d)` instead of `.D(d)` | `[WARNING STA-0201] ... port DX not found.` Link succeeds. `check_setup` later lists `r/D` as unconstrained | **Weak**: one warning line, no explanation (PIN011) |
+| unknown | cell `nope_1` | `[ERROR ORD-2013] ... LEF master ... not found.` Link fails | **Loud**: PIN010 adds little but is faster and clearer |
+| floating | `.D` not connected at all | Nothing at link. `check_setup` lists `r/D` as unconstrained | **Silent** (PIN012) |

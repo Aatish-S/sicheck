@@ -12,6 +12,9 @@ $env:PYTHONPATH = "src"
 python -m sicheck sdc path\to\design.sdc            # human-readable
 python -m sicheck sdc a.sdc b.sdc --json            # machine-readable, with sha256 provenance
 python -m sicheck sdc design.sdc --fail-on warn     # exit 1 on warnings too (CI)
+
+# Do the Liberty, LEF and gate-level Verilog agree on cells and pins?
+python -m sicheck pins --lib x.lib --lef x.lef --netlist design.v
 ```
 
 Every report starts with the input's sha256 and a **coverage** line (commands evaluated, rule-checked,
@@ -25,6 +28,9 @@ python -m unittest discover -s tests -v
 
 * `tests/corpus/*.sdc`: one small file per rule. The first line (`# expect: SDC006`) is the contract.
 * `tests/corpus/real/`: SDC files from a real OpenROAD-flow-scripts Ibex / sky130hd run. Must stay free of errors.
+* `tests/pins/`: miniature good and bad Liberty/LEF/Verilog sets, one per pin rule.
+* Optional real-data tests (large files, skipped by default): set `SICHECK_REAL_PINS` to a folder holding the
+  sky130hd `.lib`, `.lef` and the Ibex `1_2_yosys.v`.
 * `experiments/opensta/`: reproducible OpenSTA experiments (run in WSL) that check each claim before it
   becomes a rule. Results: `docs/OPENSTA_VERIFICATION.md`.
 
@@ -35,6 +41,9 @@ python -m unittest discover -s tests -v
 | `src/sicheck/tclish.py` | Tcl-subset reader (variables, `expr`, `get_*`), never executes dynamic Tcl |
 | `src/sicheck/sdc.py` | Clocks, generated-clock masters, groups, false paths, multicycles |
 | `src/sicheck/rules.py` | The rules (see `docs/RULES.md`) |
+| `src/sicheck/libparse.py` | Pin facts from Liberty and LEF (names, directions, power pins) |
+| `src/sicheck/vparse.py` | Structural-Verilog reader: modules, ports, instances, named connections |
+| `src/sicheck/pins.py` | Pin-consistency rules PIN001-PIN015 |
 | `src/sicheck/core.py` | Analysis entry point and report provenance |
 | `src/sicheck/cli.py` | Command line |
 
@@ -42,7 +51,7 @@ python -m unittest discover -s tests -v
 
 1. ~~Verify the rules against OpenSTA~~ done 2026-11-27 (see `docs/OPENSTA_VERIFICATION.md`). Open: SDC007 crosstalk needs an SI-capable tool.
 2. Netlist-aware SDC checks (divide ratio vs RTL, unconstrained endpoints) using Yosys JSON or OpenSTA output.
-3. `.lib` / `.lef` / `.v` pin-consistency checker.
+3. ~~`.lib` / `.lef` / `.v` pin-consistency checker~~ v1 done (`sicheck pins`). Next: net connectivity (driver and direction checks).
 4. Provenance runner around ORFS (tool versions, seeds, input and output hashes per run).
 5. Address-map overlap (PeakRDL), CDC listing (pyslang), UPF isolation.
 
