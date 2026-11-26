@@ -1,0 +1,53 @@
+# sicheck
+
+Deterministic pre-signoff checks for silicon design collateral. Version 0.1 audits **SDC** files for constraints
+that STA tools accept silently but that hide real timing problems.
+
+No AI is involved in any verdict: same input, same findings. No runtime dependencies (Python 3.10+).
+
+## Run it
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m sicheck sdc path\to\design.sdc            # human-readable
+python -m sicheck sdc a.sdc b.sdc --json            # machine-readable, with sha256 provenance
+python -m sicheck sdc design.sdc --fail-on warn     # exit 1 on warnings too (CI)
+```
+
+Every report starts with the input's sha256 and a **coverage** line (commands evaluated, rule-checked,
+dynamic Tcl skipped, evaluation errors) so a clean result is never mistaken for full coverage.
+
+## Test it
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+* `tests/corpus/*.sdc`: one small file per rule. The first line (`# expect: SDC006`) is the contract.
+* `tests/corpus/real/`: SDC files from a real OpenROAD-flow-scripts Ibex / sky130hd run. Must stay free of errors.
+* `experiments/opensta/`: reproducible OpenSTA experiments (run in WSL) that check each claim before it
+  becomes a rule. Results: `docs/OPENSTA_VERIFICATION.md`.
+
+## Layout
+
+| Path | Purpose |
+|---|---|
+| `src/sicheck/tclish.py` | Tcl-subset reader (variables, `expr`, `get_*`), never executes dynamic Tcl |
+| `src/sicheck/sdc.py` | Clocks, generated-clock masters, groups, false paths, multicycles |
+| `src/sicheck/rules.py` | The rules (see `docs/RULES.md`) |
+| `src/sicheck/core.py` | Analysis entry point and report provenance |
+| `src/sicheck/cli.py` | Command line |
+
+## Roadmap
+
+1. Verify the untested rules against OpenSTA (SDC003, SDC004, SDC007).
+2. Netlist-aware SDC checks (divide ratio vs RTL, unconstrained endpoints) using Yosys JSON or OpenSTA output.
+3. `.lib` / `.lef` / `.v` pin-consistency checker.
+4. Provenance runner around ORFS (tool versions, seeds, input and output hashes per run).
+5. Address-map overlap (PeakRDL), CDC listing (pyslang), UPF isolation.
+
+## Principles
+
+* AI proposes, deterministic checks decide. Nothing here generates or loosens a constraint.
+* Never claim coverage you do not have. Unsupported constructs are reported, not skipped quietly.
+* Every rule is justified by a test against a real tool before it ships.

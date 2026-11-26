@@ -1,0 +1,13 @@
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+=== CASE async_false_path
+--- check_setup -verbose
+--- clocks
+  clk_a
+  clk_b
+--- setup ra->rb
+No paths found.
+
+--- hold ra->rb
+No paths found.
+

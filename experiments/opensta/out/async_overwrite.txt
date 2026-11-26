@@ -1,0 +1,27 @@
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+=== CASE async_overwrite
+--- check_setup -verbose
+Warning: There is 1 input port missing set_input_delay.
+  d
+Warning: There is 1 unconstrained endpoint.
+  ra/D
+--- clocks
+  clk_b
+  clk_x
+--- setup ra->rb
+max_delay/setup group clk_b
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+rb/D (sky130_fd_sc_hd__dfxtp_1)        20.89   20.34    0.55 (MET)
+
+--- hold ra->rb
+min_delay/hold group clk_b
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+rb/D (sky130_fd_sc_hd__dfxtp_1)        -0.03    0.35    0.38 (MET)
+
