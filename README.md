@@ -64,7 +64,7 @@ python -m unittest discover -s tests -v
 2. Netlist-aware SDC checks (divide ratio vs RTL, unconstrained endpoints) using Yosys JSON or OpenSTA output.
 3. ~~`.lib` / `.lef` / `.v` pin-consistency checker~~ v1 done (`sicheck pins`). Next: net connectivity (driver and direction checks).
 4. Provenance runner around ORFS (tool versions, seeds, input and output hashes per run).
-5. AI layer: benchmarks done (v1 saturated at 100% by one model; v2 harder, not yet run); next a tutor mode (`sicheck explain`) and an AI-proposes / tools-verify loop.
+5. AI layer: benchmarks done (v1 saturated at 100% by one model; v2 harder: one model scored 92% exact, 8 of 8 on real-netlist slices up to 800 instances, 88% recall open-world; see `results/`); next a tutor mode (`sicheck explain`) and an AI-proposes / tools-verify loop.
 6. Address-map overlap (PeakRDL), CDC listing (pyslang), UPF isolation.
 
 ## Principles
