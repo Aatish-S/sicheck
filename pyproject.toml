@@ -7,6 +7,9 @@ name = "sicheck"
 version = "0.1.0"
 description = "Deterministic pre-signoff checks for silicon design collateral (SDC first)."
 requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Aatish Satheesan" }]
 dependencies = []
 
 [project.scripts]

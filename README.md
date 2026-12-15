@@ -72,3 +72,8 @@ python -m unittest discover -s tests -v
 * AI proposes, deterministic checks decide. Nothing here generates or loosens a constraint.
 * Never claim coverage you do not have. Unsupported constructs are reported, not skipped quietly.
 * Every rule is justified by a test against a real tool before it ships.
+
+## Licence
+
+The code is MIT licensed (`LICENSE`). The Ibex and SKY130 derived test data is Apache 2.0;
+`NOTICE` lists what came from where.

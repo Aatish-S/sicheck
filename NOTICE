@@ -1,0 +1,23 @@
+sicheck
+Copyright (c) 2026 Aatish Satheesan
+
+The code in this repository is MIT licensed (see LICENSE). Some test and benchmark
+data is derived from third-party open-source projects and keeps its original licence.
+
+Ibex RISC-V core, Copyright lowRISC contributors, Apache License 2.0
+  https://github.com/lowRISC/ibex
+  Used for: the gate-level netlist slices in benchmark_v2/cases/t*/ (synthesised,
+  cut into smaller pieces, with bugs injected on purpose) and the constraint
+  files in tests/corpus/real/.
+
+SkyWater SKY130 PDK, sky130_fd_sc_hd cells, Copyright SkyWater PDK Authors,
+Apache License 2.0
+  https://github.com/google/skywater-pdk
+  Used for: the Liberty and LEF cell excerpts in benchmark_v2/cases/.
+
+OpenROAD-flow-scripts, Copyright The Regents of the University of California,
+BSD 3-Clause License for its build and run scripts
+  https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts
+  Used for: the flow run that produced the files in tests/corpus/real/.
+
+The full Apache License 2.0 text is in LICENSES/Apache-2.0.txt.
